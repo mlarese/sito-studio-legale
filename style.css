@@ -1,0 +1,162 @@
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1e2733;
+  background: #fff;
+  line-height: 1.7;
+}
+
+.cont { width: 92%; max-width: 1060px; margin: 0 auto; }
+
+a { color: #8a6d3b; }
+
+.fascia-alta {
+  background: #1b2836;
+  color: #9fb0c2;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  padding: 7px 0;
+}
+
+.fascia-alta .cont { display: flex; justify-content: space-between; }
+
+header {
+  border-bottom: 1px solid #dfe3e8;
+  padding: 20px 0;
+}
+
+header .cont { display: flex; justify-content: space-between; align-items: center; }
+
+.stemma { display: flex; align-items: center; text-decoration: none; color: #1e2733; }
+
+.lettere {
+  border: 2px solid #8a6d3b;
+  color: #8a6d3b;
+  padding: 8px 12px;
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-right: 14px;
+}
+
+.nome { font-size: 21px; line-height: 1.25; }
+.nome em { display: block; font-size: 12px; color: #6b7a8c; font-family: Arial, sans-serif; font-style: normal; letter-spacing: 1px; text-transform: uppercase; }
+
+header nav ul { list-style: none; margin: 0; padding: 0; }
+header nav li { display: inline-block; margin-left: 22px; }
+
+header nav a {
+  color: #46586b;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+header nav a:hover { color: #8a6d3b; }
+header nav a.attiva { color: #8a6d3b; border-bottom: 2px solid #8a6d3b; padding-bottom: 3px; }
+
+.apertura {
+  background: #1b2836;
+  color: #fff;
+  padding: 90px 0;
+}
+
+.apertura h1 { font-size: 44px; font-weight: normal; margin: 0 0 18px 0; line-height: 1.2; }
+.apertura p { max-width: 580px; color: #b9c6d3; font-family: Arial, sans-serif; font-size: 16px; margin: 0 0 28px 0; }
+
+.testata-pagina {
+  background: #f4f6f8;
+  border-bottom: 1px solid #dfe3e8;
+  padding: 46px 0;
+}
+
+.testata-pagina h1 { font-size: 34px; font-weight: normal; margin: 0 0 8px 0; }
+.testata-pagina p { margin: 0; color: #56677a; font-family: Arial, sans-serif; font-size: 15px; }
+
+.bottone {
+  display: inline-block;
+  background: #8a6d3b;
+  color: #fff;
+  padding: 13px 28px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  border: 0;
+  cursor: pointer;
+}
+
+.bottone.piccolo { padding: 10px 18px; font-size: 14px; }
+
+.sezione { padding: 56px 0; }
+
+h2 { font-size: 26px; font-weight: normal; margin: 0 0 18px 0; }
+h3 { font-size: 19px; font-weight: normal; margin: 0 0 8px 0; }
+
+.griglia-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+
+.riquadro { border-top: 3px solid #8a6d3b; padding-top: 16px; }
+.riquadro p { font-family: Arial, sans-serif; font-size: 15px; color: #46586b; margin: 0 0 10px 0; }
+.riquadro a { font-family: Arial, sans-serif; font-size: 14px; }
+
+.riga-link { margin-top: 30px; font-family: Arial, sans-serif; font-size: 15px; }
+
+.fondo-chiaro { background: #f4f6f8; }
+
+.numeri { display: flex; justify-content: space-between; text-align: center; }
+.numeri b { display: block; font-size: 38px; color: #8a6d3b; }
+.numeri span { font-family: Arial, sans-serif; font-size: 14px; color: #56677a; }
+
+.elenco-news article { border-bottom: 1px solid #e6e9ed; padding: 20px 0; }
+.elenco-news .data { font-family: Arial, sans-serif; font-size: 13px; color: #8a6d3b; }
+.elenco-news h3 { margin: 6px 0; }
+.elenco-news h3 a { text-decoration: none; color: #1e2733; }
+.elenco-news p { font-family: Arial, sans-serif; font-size: 15px; color: #46586b; margin: 0; }
+
+.due-colonne { display: grid; grid-template-columns: 2fr 1fr; gap: 44px; align-items: start; }
+.due-colonne p { font-family: Arial, sans-serif; font-size: 15.5px; color: #34445a; }
+
+.scheda-laterale { background: #f4f6f8; padding: 26px; }
+.scheda-laterale h4 { margin: 0 0 6px 0; font-size: 15px; }
+.scheda-laterale h4 + p, .scheda-laterale ul { margin-top: 0; }
+.scheda-laterale p, .scheda-laterale li { font-family: Arial, sans-serif; font-size: 14px; color: #46586b; }
+.scheda-laterale ul { padding-left: 18px; margin-bottom: 20px; }
+
+.elenco-puntato { font-family: Arial, sans-serif; font-size: 15px; color: #34445a; padding-left: 20px; }
+.elenco-puntato li { margin-bottom: 7px; }
+
+.elenco-persone { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.scheda-persona { display: flex; gap: 18px; }
+.ritratto { width: 96px; height: 120px; flex: 0 0 96px; }
+.p1 { background: linear-gradient(160deg, #7b8ba0, #3a4a5e); }
+.p2 { background: linear-gradient(160deg, #a08b7b, #5e4a3a); }
+.p3 { background: linear-gradient(160deg, #7ba08b, #3a5e4a); }
+.p4 { background: linear-gradient(160deg, #8b7ba0, #4a3a5e); }
+.p5 { background: linear-gradient(160deg, #a07b8b, #5e3a4a); }
+.p6 { background: linear-gradient(160deg, #8ba07b, #4a5e3a); }
+.scheda-persona h3 { margin: 0 0 2px 0; }
+.ruolo { font-family: Arial, sans-serif; font-size: 13px; color: #8a6d3b; }
+.aree { font-family: Arial, sans-serif; font-size: 13px; color: #6b7a8c; margin: 6px 0 8px 0; }
+.scheda-persona p { font-family: Arial, sans-serif; font-size: 14px; color: #46586b; margin: 0; }
+
+.articolo { max-width: 720px; }
+.articolo p { font-size: 16.5px; color: #26303c; }
+.occhiello-articolo { font-family: Arial, sans-serif; font-size: 13px; color: #8a6d3b; }
+.articolo h2 { font-size: 22px; margin-top: 30px; }
+.firma { border-top: 1px solid #e6e9ed; padding-top: 16px; font-family: Arial, sans-serif; font-size: 15px; }
+
+#modulo-contatti label { display: block; font-family: Arial, sans-serif; font-size: 13px; color: #56677a; margin: 14px 0 5px 0; }
+#modulo-contatti input, #modulo-contatti select, #modulo-contatti textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cfd6de;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+#modulo-contatti button { margin-top: 20px; }
+#c-esito { font-family: Arial, sans-serif; font-size: 15px; color: #8a6d3b; min-height: 22px; }
+
+footer { background: #1b2836; color: #9fb0c2; padding: 40px 0 0 0; font-family: Arial, sans-serif; font-size: 14px; }
+.piedi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.piedi h4 { color: #fff; margin: 0 0 8px 0; font-size: 15px; font-weight: normal; }
+.piedi p { margin: 0; line-height: 1.8; }
+.piedi a { color: #9fb0c2; text-decoration: none; }
+.sotto-piede { border-top: 1px solid #2b3a4c; margin-top: 30px; padding: 16px 0; font-size: 12px; color: #6b7a8c; }
