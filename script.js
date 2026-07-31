@@ -19,6 +19,12 @@ if (modulo != null) {
       return;
     }
 
+    var formaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formaEmail.test(mail)) {
+      esito.innerHTML = "L'indirizzo email non è valido: serve la chiocciola e un dominio, per esempio nome@dominio.it";
+      return;
+    }
+
     esito.innerHTML = "Richiesta inviata. La segreteria risponde entro due giorni lavorativi.";
   };
 }
