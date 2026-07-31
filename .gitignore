@@ -1,0 +1,12 @@
+# Scaffolding degli agenti e artefatti di lavoro: non fanno parte del sito.
+.claude/
+.agents/
+.opencode/
+_bmad/
+_bmad-output/
+
+# Documentazione generata sul progetto brownfield.
+docs/
+
+# Sistema
+.DS_Store

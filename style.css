@@ -54,14 +54,90 @@ header nav a {
 header nav a:hover { color: #8a6d3b; }
 header nav a.attiva { color: #8a6d3b; border-bottom: 2px solid #8a6d3b; padding-bottom: 3px; }
 
+/* Apertura (hero della home). Tutte le regole di questo blocco stanno sotto
+   .apertura o un suo discendente: nessun selettore condiviso viene toccato. */
+
+/* Il fallback e' background-color: se hero.jpg non si carica, l'immagine
+   semplicemente non viene dipinta e resta il colore pieno. L'overlay e' il
+   primo layer di background-image, prima dell'URL, piu' fitto a sinistra
+   dove sta il testo e piu' leggero a destra dove si vede la foto.
+
+   ATTENZIONE: 0.94/0.91/0.55 sono tarati su QUESTA foto. Il caso peggiore
+   misurato e' il sottotitolo a 769px: 5.04:1 contro una soglia di 4.5:1,
+   appena il 12% di margine. Sostituendo l'immagine il contrasto va rimisurato
+   sui pixel effettivamente coperti dal testo (non sul fondo medio) a 769, 800
+   e 900px, che sono le larghezze peggiori: li' il testo arriva fino all'80%
+   della fascia, dove l'overlay e' piu' leggero. */
 .apertura {
-  background: #1b2836;
+  background-color: #1b2836;
   color: #fff;
-  padding: 90px 0;
+  padding: 104px 0 96px 0;
+  background-image:
+    linear-gradient(90deg, rgba(27, 40, 54, 0.94) 0%, rgba(27, 40, 54, 0.91) 48%, rgba(27, 40, 54, 0.55) 100%),
+    url('assets/hero.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
 }
 
-.apertura h1 { font-size: 44px; font-weight: normal; margin: 0 0 18px 0; line-height: 1.2; }
-.apertura p { max-width: 580px; color: #b9c6d3; font-family: Arial, sans-serif; font-size: 16px; margin: 0 0 28px 0; }
+.apertura h1 {
+  font-size: 50px;
+  font-weight: normal;
+  line-height: 1.16;
+  margin: 0 0 20px 0;
+  max-width: 760px;
+}
+
+.apertura .apertura-riga { display: block; }
+
+.apertura .apertura-sottotitolo {
+  max-width: 620px;
+  margin: 0 0 26px 0;
+  color: #b9c6d3;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.apertura .apertura-prova {
+  margin: 0 0 34px 0;
+  padding-left: 14px;
+  border-left: 3px solid #8a6d3b;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.apertura .apertura-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+}
+
+.apertura .bottone { padding: 15px 32px; font-size: 16px; }
+.apertura .bottone:hover { background-color: #f4f6f8; color: #1b2836; }
+
+.apertura .apertura-secondaria {
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: #8a6d3b;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.apertura .apertura-secondaria:hover { text-decoration-color: #fff; }
+
+.apertura .bottone:focus,
+.apertura .apertura-secondaria:focus {
+  outline: 3px solid #f4f6f8;
+  outline-offset: 4px;
+}
 
 .testata-pagina {
   background: #f4f6f8;
@@ -160,3 +236,34 @@ footer { background: #1b2836; color: #9fb0c2; padding: 40px 0 0 0; font-family: 
 .piedi p { margin: 0; line-height: 1.8; }
 .piedi a { color: #9fb0c2; text-decoration: none; }
 .sotto-piede { border-top: 1px solid #2b3a4c; margin-top: 30px; padding: 16px 0; font-size: 12px; color: #6b7a8c; }
+
+/* Prima e unica media query del progetto: deliberatamente locale alla hero.
+   Il resto del sito resta a larghezza fissa, per scelta. */
+@media (max-width: 768px) {
+
+  .apertura { padding: 56px 0 52px 0; }
+
+  /* Su schermo stretto il testo occupa tutta la colonna: l'overlay torna
+     uniforme, cosi' il contrasto non dipende piu' dalla posizione. */
+  .apertura {
+    background-image:
+      linear-gradient(rgba(27, 40, 54, 0.92), rgba(27, 40, 54, 0.92)),
+      url('assets/hero.jpg');
+  }
+
+  .apertura h1 { font-size: 31px; line-height: 1.22; margin: 0 0 14px 0; max-width: none; }
+
+  .apertura .apertura-riga { display: inline; }
+
+  .apertura .apertura-sottotitolo { max-width: none; margin: 0 0 20px 0; font-size: 15.5px; line-height: 1.6; }
+
+  .apertura .apertura-prova { margin: 0 0 26px 0; padding-left: 12px; font-size: 12px; letter-spacing: 0.5px; }
+
+  .apertura .apertura-azioni { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 14px; }
+
+  .apertura .bottone { padding: 15px 18px; font-size: 15px; text-align: center; }
+
+  /* padding verticale generoso: porta l'area toccabile del link oltre i 44px
+     minimi, che con i soli 15px di riga non sarebbero raggiunti. */
+  .apertura .apertura-secondaria { padding: 13px 0; text-align: center; }
+}
