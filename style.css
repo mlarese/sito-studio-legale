@@ -265,8 +265,76 @@ footer { background: #1b2836; color: #9fb0c2; padding: 40px 0 0 0; font-family: 
   background: inherit;
 }
 
-/* Prima e unica media query del progetto: deliberatamente locale alla hero.
-   Il resto del sito resta a larghezza fissa, per scelta. */
+/* Variante della testata per la sola avvocati.html: la classe .testata-avvocati
+   non compare in nessun altro file. Le altre 8 pagine tengono .testata-pagina
+   da sola e restano a fondo chiaro con testo scuro.
+
+   Il fallback qui NON e' il #f4f6f8 delle altre pagine: il testo e' invertito in
+   chiaro, quindi se testata-avvocati.jpg non si carica deve restare un fondo
+   scuro. Il background-color assolve questo compito, come per la hero.
+
+   ATTENZIONE: 0.70 e' tarato su QUESTA foto (galleria in ombra, gia' scura di
+   suo). Misurato sui pixel coperti dal testo, a 1440 / 768 / 375 / 2560 px:
+   h1 8.85 / 8.96 / 9.02 / 8.84:1 (soglia 3:1), sottotitolo 8.45 / 8.45 / 8.42 /
+   8.48:1 (soglia 4.5:1). Il margine e' ampio perche' la foto e' scura ovunque,
+   non perche' l'overlay sia fitto: alzare l'opacita' "per sicurezza" spegne
+   l'immagine e lascia una fascia piatta identica al fallback. Sostituendo la
+   foto il contrasto va rimisurato con il metodo archiviato in
+   _bmad-output/implementation-artifacts/verifica-testata/metodo-contrasto/. */
+.testata-pagina.testata-avvocati {
+  background-color: #1b2836;
+  background-image:
+    linear-gradient(rgba(27, 40, 54, 0.70), rgba(27, 40, 54, 0.70)),
+    url('assets/testata-avvocati.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  border-bottom-color: #1b2836;
+  color: #d6dde5;
+}
+
+/* Selettore composto, non `.testata-avvocati h1`: cosi' la specificita' (0,3,0)
+   supera quella di .testata-pagina h1 (0,2,0) invece di pareggiarla e vincere
+   solo perche' viene dopo nel file. La convenzione del progetto e' inserire le
+   regole nuove qui sotto, prima delle media query: chi lo fara' non deve poter
+   rovesciare l'inversione senza accorgersene.
+   Il `color` sul contenitore sopra copre invece il testo che oggi non c'e':
+   senza, un link aggiunto alla testata prenderebbe il #8a6d3b su fondo scuro. */
+.testata-pagina.testata-avvocati h1 { color: #fff; }
+.testata-pagina.testata-avvocati p { color: #d6dde5; }
+
+/* In stampa il testo torna scuro, e insieme a lui vanno neutralizzati fondo e
+   bordo: se ci si limitasse a scurire il testo, con l'opzione "Grafica di
+   sfondo" attiva (che Chrome usa in --print-to-pdf) resterebbe testo scuro
+   sulla fascia scura, illeggibile; se ci si limitasse a togliere lo sfondo, con
+   l'opzione disattivata resterebbe testo bianco su carta bianca. Il bordo va
+   ripristinato a parte perche' i bordi si stampano comunque, a differenza degli
+   sfondi: senza questa riga la sola avvocati.html stampa un filetto scuro dove
+   le altre 8 pagine ne hanno uno chiaro. */
+@media print {
+  .testata-pagina.testata-avvocati {
+    background-image: none;
+    background-color: #fff;
+    border-bottom-color: #dfe3e8;
+    color: #1e2733;
+  }
+
+  .testata-pagina.testata-avvocati h1 { color: #1b2836; }
+  .testata-pagina.testata-avvocati p { color: #56677a; }
+}
+
+/* Contrasto forzato (Windows high contrast, forced-colors): il sistema
+   sostituisce i colori del testo ma non rimuove le immagini di sfondo, quindi
+   senza questa regola il testo forzato — nero, su tema chiaro — finirebbe sopra
+   la fotografia scura. Si toglie l'immagine e si lascia decidere al sistema. */
+@media (forced-colors: active) {
+  .testata-pagina.testata-avvocati { background-image: none; }
+}
+
+/* Unica media query di larghezza del progetto: deliberatamente locale alla hero.
+   Il resto del sito resta a larghezza fissa, per scelta. Le due media query qui
+   sopra non sono di larghezza (stampa e contrasto forzato) e valgono per la sola
+   testata di avvocati.html. */
 @media (max-width: 768px) {
 
   .apertura { padding: 56px 0 52px 0; }
