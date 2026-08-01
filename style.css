@@ -39,7 +39,9 @@ header .cont { display: flex; justify-content: space-between; align-items: cente
 }
 
 .nome { font-size: 21px; line-height: 1.25; }
-.nome em { display: block; font-size: 12px; color: #6b7a8c; font-family: Arial, sans-serif; font-style: normal; letter-spacing: 1px; text-transform: uppercase; }
+/* #56677a e non il #6b7a8c di prima: a 12px maiuscolo quello rendeva 4,39:1 su
+   bianco, sotto la soglia di 4,5:1. Questo rende 5,81:1 ed e' gia' in palette. */
+.nome em { display: block; font-size: 12px; color: #56677a; font-family: Arial, sans-serif; font-style: normal; letter-spacing: 1px; text-transform: uppercase; }
 
 header nav ul { list-style: none; margin: 0; padding: 0; }
 header nav li { display: inline-block; margin-left: 22px; }
@@ -133,11 +135,10 @@ header nav a.attiva { color: #8a6d3b; border-bottom: 2px solid #8a6d3b; padding-
 
 .apertura .apertura-secondaria:hover { text-decoration-color: #fff; }
 
-.apertura .bottone:focus,
-.apertura .apertura-secondaria:focus {
-  outline: 3px solid #f4f6f8;
-  outline-offset: 4px;
-}
+/* Il fuoco dei due comandi della hero non sta piu' qui: e' confluito nel blocco
+   degli stati di fuoco valido per tutto il sito, piu' in basso. Restava l'unico
+   punto del progetto con uno stile di fuoco proprio, quindi il contorno era
+   visibile qui e affidato al predefinito del browser ovunque altrove. */
 
 .testata-pagina {
   background: #f4f6f8;
@@ -210,7 +211,11 @@ h3 { font-size: 19px; font-weight: normal; margin: 0 0 8px 0; }
 .p6 { background: linear-gradient(160deg, #8ba07b, #4a5e3a); }
 .scheda-persona h3 { margin: 0 0 2px 0; }
 .ruolo { font-family: Arial, sans-serif; font-size: 13px; color: #8a6d3b; }
-.aree { font-family: Arial, sans-serif; font-size: 13px; color: #6b7a8c; margin: 6px 0 8px 0; }
+/* Nessun `color` qui: quello che c'era (#6b7a8c) non arrivava a schermo perche'
+   `.scheda-persona p` qui sotto vince per specificita' (0,1,1 contro 0,1,0), e
+   tenerne uno diverso avrebbe lasciato due valori in conflitto di cui uno
+   morto. Il testo prende #46586b da quella regola: 7,32:1, sopra soglia. */
+.aree { font-family: Arial, sans-serif; font-size: 13px; margin: 6px 0 8px 0; }
 .scheda-persona p { font-family: Arial, sans-serif; font-size: 14px; color: #46586b; margin: 0; }
 
 .articolo { max-width: 720px; }
@@ -235,7 +240,11 @@ footer { background: #1b2836; color: #9fb0c2; padding: 40px 0 0 0; font-family: 
 .piedi h4 { color: #fff; margin: 0 0 8px 0; font-size: 15px; font-weight: normal; }
 .piedi p { margin: 0; line-height: 1.8; }
 .piedi a { color: #9fb0c2; text-decoration: none; }
-.sotto-piede { border-top: 1px solid #2b3a4c; margin-top: 30px; padding: 16px 0; font-size: 12px; color: #6b7a8c; }
+/* #8494a6 e' l'unico colore nuovo dell'intervento: su #1b2836 il #6b7a8c di
+   prima rendeva 3,41:1, sotto la soglia. Non si e' riusato il #9fb0c2 del piede
+   (6,74:1) perche' appiattirebbe il sotto-piede sulla fascia sopra, cancellando
+   la gerarchia che qui e' voluta. #8494a6 rende 4,82:1 e la conserva. */
+.sotto-piede { border-top: 1px solid #2b3a4c; margin-top: 30px; padding: 16px 0; font-size: 12px; color: #8494a6; }
 
 /* Ritratti di avvocati.html. L'immagine sta nel contenuto e non nello sfondo
    perche' cosi' si stampa: un background-image vorrebbe print-color-adjust.
@@ -302,6 +311,89 @@ footer { background: #1b2836; color: #9fb0c2; padding: 40px 0 0 0; font-family: 
    senza, un link aggiunto alla testata prenderebbe il #8a6d3b su fondo scuro. */
 .testata-pagina.testata-avvocati h1 { color: #fff; }
 .testata-pagina.testata-avvocati p { color: #d6dde5; }
+
+/* Stati di fuoco, unici per tutto il sito.
+
+   `:focus-visible` e non `:focus`: il contorno serve a chi naviga da tastiera e
+   non deve restare acceso dopo un clic del mouse. Nei browser che non lo
+   conoscono la regola non si applica e resta il contorno predefinito, cioe' lo
+   stato precedente all'intervento: si degrada all'indietro, mai al nulla. Per
+   la stessa ragione da nessuna parte compare `outline: none`.
+
+   Il contorno scuro e' per i fondi chiari: 14,96:1 su bianco e 13,81:1 su
+   #f4f6f8. Le quattro fasce scure lo ribaltano in chiaro nella regola dopo,
+   dove #f4f6f8 su #1b2836 rende 13,81:1 — lo stesso valore che la hero usava
+   gia' per conto suo. */
+:focus-visible {
+  outline: 3px solid #1b2836;
+  outline-offset: 3px;
+}
+
+/* La fascia alta non ha oggi elementi tabulabili — telefono e email sono testo,
+   non link. La regola resta perche' il giorno in cui diventeranno `tel:` e
+   `mailto:` (voce aperta nel registro dei rinvii) il contorno dovra' gia'
+   essere quello giusto: e' il selettore composto della testata avvocati, non
+   `.testata-avvocati` da solo, per la stessa ragione spiegata piu' sopra. */
+.fascia-alta :focus-visible,
+.apertura :focus-visible,
+.testata-pagina.testata-avvocati :focus-visible,
+footer :focus-visible {
+  outline-color: #f4f6f8;
+}
+
+/* `<main>` riceve il fuoco solo per effetto del link di salto, e il browser
+   propaga li' lo stato "visible" del link da cui arriva: senza questa riga
+   comparirebbe un riquadro di 3px attorno all'intera pagina. Il fuoco resta
+   dov'e' — cambia solo che non lo si disegna — e il lettore di schermo
+   ricomincia comunque a leggere da qui.
+   `display: block` e' per i browser che non conoscono l'elemento e lo
+   renderebbero inline, sfondando il layout. */
+main { display: block; }
+main[tabindex="-1"]:focus-visible { outline: none; }
+
+/* Link di salto: prima voce tabulabile di ogni pagina, porta il fuoco oltre i
+   sei elementi di menu ripetuti su tutte e 10.
+   Fuori dal flusso con `left`, non con `display: none` ne' con dimensioni a
+   zero, che lo toglierebbero anche alla tastiera. Qui `:focus` e non
+   `:focus-visible`: il link deve comparire ogni volta che riceve il fuoco.
+   Il contorno va forzato chiaro perche' il suo fondo e' scuro ma il link non
+   sta dentro nessuna delle fasce elencate sopra. */
+.salta-al-contenuto {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 10;
+  background: #1b2836;
+  color: #fff;
+  padding: 12px 18px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* 4px e non 0: con `outline-offset: 3px` il contorno viene disegnato fuori
+   dall'elemento, quindi a ridosso dell'angolo i lati alto e sinistro
+   cadrebbero oltre il bordo della finestra e verrebbero tagliati. Sarebbe il
+   primo contorno che un utente di tastiera incontra nel sito, mostrato male. */
+.salta-al-contenuto:focus { top: 4px; left: 4px; }
+.salta-al-contenuto:focus-visible { outline-color: #f4f6f8; }
+
+/* Browser che non conoscono `:focus-visible` (Safari fino alla 15.3): li' tutto
+   il blocco sopra non si applica e resta il contorno predefinito, che sulle
+   fasce scure ha poco contrasto. Per la hero sarebbe un peggioramento e non un
+   pareggio, perche' prima di questo intervento i suoi due comandi avevano un
+   contorno chiaro dichiarato su `:focus`. Questo blocco lo ripristina dove
+   serve, e i browser moderni non lo vedono nemmeno. */
+@supports not selector(:focus-visible) {
+  .fascia-alta a:focus,
+  .apertura a:focus,
+  .testata-pagina.testata-avvocati a:focus,
+  footer a:focus,
+  .salta-al-contenuto:focus {
+    outline: 3px solid #f4f6f8;
+    outline-offset: 3px;
+  }
+}
 
 /* In stampa il testo torna scuro, e insieme a lui vanno neutralizzati fondo e
    bordo: se ci si limitasse a scurire il testo, con l'opzione "Grafica di

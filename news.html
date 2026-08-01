@@ -8,6 +8,8 @@
 </head>
 <body>
 
+<a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
+
 <div class="fascia-alta">
   <div class="cont">
     <span>Torino &middot; Milano</span>
@@ -21,18 +23,20 @@
       <span class="lettere">F&amp;A</span>
       <span class="nome">Ferrante &amp; Associati<em>studio legale</em></span>
     </a>
-    <nav>
+    <nav aria-label="Principale">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="studio.html">Lo studio</a></li>
         <li><a href="avvocati.html">Avvocati</a></li>
         <li><a href="aree.html">Aree di attivit&agrave;</a></li>
-        <li><a href="news.html" class="attiva">News</a></li>
+        <li><a href="news.html" class="attiva" aria-current="page">News</a></li>
         <li><a href="contatti.html">Contatti</a></li>
       </ul>
     </nav>
   </div>
 </header>
+
+<main id="contenuto" tabindex="-1">
 
 <div class="testata-pagina">
   <div class="cont">
@@ -70,6 +74,8 @@
     </article>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="cont piedi">
