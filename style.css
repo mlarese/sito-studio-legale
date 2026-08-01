@@ -469,11 +469,9 @@ main[tabindex="-1"]:focus-visible { outline: none; }
    essere prodotto: e' l'unico posto in cui si puo' avvertire l'utente. */
 .nota-noscript { background: #f4f6f8; border-left: 3px solid #8a6d3b; padding: 12px 14px; font-family: Arial, sans-serif; font-size: 14px; color: #46586b; margin: 22px 0 0 0; }
 
-/* Lacune dell'informativa privacy: dati che nessuno poteva dedurre dal codice o
-   dai contenuti del sito e che vanno confermati dallo studio prima della
-   pubblicazione. Sono deliberatamente vistose: un'informativa con un dato
-   inventato e' peggio di un'informativa incompleta. Quando lo studio avra'
-   risposto, si cancellano i blocchi e si cancella questa regola. */
+/* Avviso demo per privacy e contatti: la pagina mostra contenuti dimostrativi
+   e non va usata con dati personali reali. La resa resta vistosa per evitare
+   che una demo venga scambiata per un'informativa valida in produzione. */
 .da-completare { display: block; background: #f4f6f8; border-left: 5px solid #8a6d3b; padding: 12px 16px; margin: 14px 0; font-family: Arial, sans-serif; font-size: 14px; color: #1e2733; }
 /* #8a6d3b su #f4f6f8 rende 4,475:1, appena sotto la soglia di 4,5:1, e qui il
    testo e' di 12px maiuscolo: l'etichetta prende quindi il colore scuro del

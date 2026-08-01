@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contatti | Studio Legale Ferrante &amp; Associati</title>
+<title>Contatti demo | Studio Legale Ferrante &amp; Associati</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -47,9 +47,11 @@
 
 <section class="cont sezione due-colonne">
   <div>
+    <p class="da-completare" id="avviso-demo-contatti"><b>DEMO</b><br>
+    Non inserire dati personali reali. Il modulo prepara un messaggio dimostrativo e questa pagina non raccoglie richieste reali.</p>
     <h2>Richiedi un colloquio</h2>
-    <p>Il modulo non invia nulla ai nostri server. Alla conferma si apre il programma di posta del dispositivo con il messaggio gi&agrave; compilato, che resta da inviare a mano: finch&eacute; quel messaggio non parte, la richiesta non arriva allo studio.</p>
-    <form id="modulo-contatti" action="mailto:segreteria@ferranteassociati.it?subject=Richiesta%20di%20colloquio" method="post" enctype="text/plain">
+    <p>In questa demo il modulo non invia nulla ai nostri server. Alla conferma si apre il programma di posta del dispositivo con il messaggio gi&agrave; compilato, che resta da inviare a mano: finch&eacute; quel messaggio non parte, la richiesta non arriva allo studio.</p>
+    <form id="modulo-contatti" aria-describedby="avviso-demo-contatti" action="mailto:segreteria@ferranteassociati.it?subject=Richiesta%20di%20colloquio" method="post" enctype="text/plain">
       <label for="c-nome">Nome e cognome</label>
       <input type="text" id="c-nome" name="nome" required aria-required="true" autocomplete="name" maxlength="80">
       <label for="c-mail">Email</label>
@@ -69,8 +71,8 @@
       <label for="c-testo">Descrizione della questione</label>
       <textarea id="c-testo" name="descrizione" rows="5" required aria-required="true" maxlength="900"></textarea>
       <div class="campo-consenso">
-        <input type="checkbox" id="c-privacy" name="privacy" value="letta" required aria-required="true">
-        <label for="c-privacy">Ho letto l'<a href="privacy.html">informativa privacy</a>, che &egrave; ancora in corso di completamento, e so che il testo che scrivo qui viaggia come una normale email, non cifrata da punto a punto.</label>
+        <input type="checkbox" id="c-privacy" name="privacy" value="demo" required aria-required="true">
+        <label for="c-privacy">Confermo che sto usando dati fittizi per la <a href="privacy.html">demo privacy</a> e che non inserisco dati personali reali. Il testo viaggia come una normale email, non cifrata da punto a punto.</label>
       </div>
       <noscript>
         <p class="nota-noscript">JavaScript &egrave; disattivato. Il modo sicuro per raggiungerci &egrave; scrivere a <a href="mailto:segreteria@ferranteassociati.it">segreteria@ferranteassociati.it</a> o telefonare allo <a href="tel:+390115566778">011 55 66 778</a>. Il pulsante qui sotto tenta comunque di aprire il programma di posta, ma senza JavaScript il risultato dipende dal browser e potrebbe non produrre nulla.</p>
