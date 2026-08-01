@@ -19,6 +19,7 @@ a { color: #8a6d3b; }
 }
 
 .fascia-alta .cont { display: flex; justify-content: space-between; }
+.fascia-alta a { color: inherit; }
 
 header {
   border-bottom: 1px solid #dfe3e8;
@@ -336,11 +337,9 @@ footer { background: #1b2836; color: #9fb0c2; padding: 40px 0 0 0; font-family: 
   outline-offset: 3px;
 }
 
-/* La fascia alta non ha oggi elementi tabulabili — telefono e email sono testo,
-   non link. La regola resta perche' il giorno in cui diventeranno `tel:` e
-   `mailto:` (voce aperta nel registro dei rinvii) il contorno dovra' gia'
-   essere quello giusto: e' il selettore composto della testata avvocati, non
-   `.testata-avvocati` da solo, per la stessa ragione spiegata piu' sopra. */
+/* La fascia alta espone telefono ed email come link `tel:` e `mailto:`. Il
+   selettore composto mantiene il contorno chiaro su fondo scuro, come per la
+   testata avvocati e il footer, senza ridefinire lo stato generale. */
 .fascia-alta :focus-visible,
 .apertura :focus-visible,
 .testata-pagina.testata-avvocati :focus-visible,
