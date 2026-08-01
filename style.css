@@ -482,9 +482,11 @@ main[tabindex="-1"]:focus-visible { outline: none; }
    non deve rispettare alcuna soglia. */
 .da-completare b { text-transform: uppercase; letter-spacing: 1px; font-size: 12px; color: #1e2733; }
 
-/* Unica media query di larghezza del progetto. Nata locale alla hero, contiene
-   ora anche le due regole che rendono utilizzabile il modulo di contatto sotto
-   i 768px: il resto del sito resta a larghezza fissa e DT-05 resta aperta.
+/* Media query di larghezza del progetto. Nata locale alla hero, ampliata per
+   DT-05 (layout responsive): sotto i 768px si impilano griglie e colonne, si
+   adattano header, nav e fascia-alta, e il testo non spezzabile (telefono,
+   email, code) va a capo con overflow-wrap: anywhere — mai break-all, che
+   spezzerebbe gli indirizzi a meta' token.
    Le due media query qui sopra non sono di larghezza (stampa e contrasto
    forzato) e valgono per la sola testata di avvocati.html. */
 @media (max-width: 768px) {
@@ -496,6 +498,43 @@ main[tabindex="-1"]:focus-visible { outline: none; }
      Una colonna sola sotto la soglia. Vale anche per studio.html e per le tre
      pagine di area, che usano la stessa classe e hanno lo stesso problema. */
   .due-colonne { grid-template-columns: 1fr; gap: 30px; }
+
+  /* La scheda laterale segue la colonna principale: senza eccezione resta a
+     fianco e comprime modulo e testo a schermo stretto. */
+  .scheda-laterale { margin-top: 4px; }
+
+  /* `.griglia-tre` (aree.html, 6 card) a due colonne sotto i 768px: tre
+     colonne da ~230px l'una con gap 26px non entrano in 768px di viewport. */
+  .griglia-tre { grid-template-columns: 1fr 1fr; gap: 22px; }
+
+  /* `.piedi` (footer, 4 blocchi) a due colonne: quattro colonne da ~250px
+     comprimono indirizzi e telefono sotto i 768px. */
+  .piedi { grid-template-columns: 1fr 1fr; gap: 22px; }
+
+  /* `.elenco-persone` (avvocati.html) a due colonne: due ritratti da 96px +
+     testo per riga restano leggibili fino a 768px. */
+  .elenco-persone { grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* `.numeri` (index.html) e' flex senza wrap: quattro coppie numero+etichetta
+     in una riga si comprimono sotto i 768px. Griglia 2x2 a schermo medio. */
+  .numeri { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* Fascia alta e header: flex senza wrap con due figli che insieme misurano
+     ~685px di minimo (stemma ~285px + nav ~400px). Sotto ~700px la riga
+     singola trabocca: si permette il wrap, cosi' la nav scende sotto il
+     logo invece di uscire dal viewport. */
+  .fascia-alta .cont { flex-wrap: wrap; gap: 4px 14px; }
+  header .cont { flex-wrap: wrap; gap: 10px 14px; }
+
+  /* La nav resta su una riga (le voci comprimono), ma a 480px scende su due
+     righe: vedi il blocco 480px piu' sotto. Qui basta che non trabocchi. */
+  header nav ul { display: flex; flex-wrap: wrap; }
+  header nav li { margin-left: 0; margin-right: 22px; }
+
+  /* Testo non spezzabile: email, telefono e code vanno a capo con punti di
+     rottura sicuri. overflow-wrap: anywhere (non break-all) sui contenitori
+     che li ospitano. */
+  .fascia-alta, footer, .scheda-laterale, .articolo code { overflow-wrap: anywhere; }
 
   /* La casella di spunta nativa e' circa 13px: sotto la soglia di 24px
      raccomandata per i bersagli tattili. Si ingrandisce solo qui, dove il dito
@@ -528,4 +567,38 @@ main[tabindex="-1"]:focus-visible { outline: none; }
   /* padding verticale generoso: porta l'area toccabile del link oltre i 44px
      minimi, che con i soli 15px di riga non sarebbero raggiunti. */
   .apertura .apertura-secondaria { padding: 13px 0; text-align: center; }
+}
+
+/* Smartphone estremo: dichiarato DOPO il blocco 768px perche' a <=480px
+   matchano entrambe le query e, dove i selettori coincidono, le regole di
+   questo blocco devono sovrascrivere quelle del tablet. */
+@media (max-width: 480px) {
+
+  /* Griglie a una colonna: due colonne da ~215px con gap 22px non entrano
+     in 480px di viewport (con .cont a 92% restano ~420px utili). */
+  .griglia-tre { grid-template-columns: 1fr; }
+  .piedi { grid-template-columns: 1fr; }
+  .elenco-persone { grid-template-columns: 1fr; }
+
+  /* Anche i quattro numeri passano a una colonna: a 480px due coppie per
+     riga comprimono le etichette su 3-4 righe. */
+  .numeri { grid-template-columns: 1fr; gap: 18px; }
+
+  /* Fascia alta su due righe: a 375px "Torino · Milano" e telefono+email
+     insieme non entrano in una riga da ~345px utili. */
+  .fascia-alta .cont { flex-direction: column; align-items: flex-start; gap: 2px; }
+
+  /* La nav scende su due righe: le sei voci da ~400px non entrano in una
+     riga da ~420px utili, e la riga singola a 480px comprime troppo i link. */
+  header nav ul { flex-wrap: wrap; }
+  header nav li { margin-right: 18px; margin-bottom: 4px; }
+
+  /* Header impilato: logo e nav uno sopra l'altro, il logo resta leggibile
+     e la nav non si comprime. */
+  header .cont { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+  /* Spazio per il ritratto accanto al testo: a 375px la scheda persona con
+     ritratto 96px + testo in una riga comprime il testo. Il ritratto resta
+     a fianco (e' 96x120, proporzione voluta), il testo ha piu' respiro. */
+  .scheda-persona { gap: 14px; }
 }
