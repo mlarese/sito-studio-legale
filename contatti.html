@@ -48,15 +48,17 @@
 <section class="cont sezione due-colonne">
   <div>
     <h2>Richiedi un colloquio</h2>
-    <form id="modulo-contatti">
-      <label>Nome e cognome</label>
-      <input type="text" id="c-nome">
-      <label>Email</label>
-      <input type="text" id="c-mail">
-      <label>Telefono</label>
-      <input type="text" id="c-tel">
-      <label>Area di interesse</label>
-      <select id="c-area">
+    <p>Il modulo non invia nulla ai nostri server. Alla conferma si apre il programma di posta del dispositivo con il messaggio gi&agrave; compilato, che resta da inviare a mano: finch&eacute; quel messaggio non parte, la richiesta non arriva allo studio.</p>
+    <form id="modulo-contatti" action="mailto:segreteria@ferranteassociati.it?subject=Richiesta%20di%20colloquio" method="post" enctype="text/plain">
+      <label for="c-nome">Nome e cognome</label>
+      <input type="text" id="c-nome" name="nome" required aria-required="true" autocomplete="name" maxlength="80">
+      <label for="c-mail">Email</label>
+      <input type="email" id="c-mail" name="email" required aria-required="true" autocomplete="email" maxlength="120">
+      <label for="c-tel">Telefono (facoltativo)</label>
+      <input type="tel" id="c-tel" name="telefono" autocomplete="tel" maxlength="30">
+      <label for="c-area">Area di interesse</label>
+      <select id="c-area" name="area" required aria-required="true">
+        <option value="">Seleziona un'area</option>
         <option>Diritto del lavoro</option>
         <option>Diritto di famiglia</option>
         <option>Diritto societario</option>
@@ -64,10 +66,17 @@
         <option>Successioni</option>
         <option>Crisi d'impresa</option>
       </select>
-      <label>Descrizione della questione</label>
-      <textarea id="c-testo" rows="5"></textarea>
-      <button type="submit" class="bottone">Invia la richiesta</button>
-      <p id="c-esito"></p>
+      <label for="c-testo">Descrizione della questione</label>
+      <textarea id="c-testo" name="descrizione" rows="5" required aria-required="true" maxlength="900"></textarea>
+      <div class="campo-consenso">
+        <input type="checkbox" id="c-privacy" name="privacy" value="letta" required aria-required="true">
+        <label for="c-privacy">Ho letto l'<a href="privacy.html">informativa privacy</a>, che &egrave; ancora in corso di completamento, e so che il testo che scrivo qui viaggia come una normale email, non cifrata da punto a punto.</label>
+      </div>
+      <noscript>
+        <p class="nota-noscript">JavaScript &egrave; disattivato. Il modo sicuro per raggiungerci &egrave; scrivere a <a href="mailto:segreteria@ferranteassociati.it">segreteria@ferranteassociati.it</a> o telefonare allo <a href="tel:+390115566778">011 55 66 778</a>. Il pulsante qui sotto tenta comunque di aprire il programma di posta, ma senza JavaScript il risultato dipende dal browser e potrebbe non produrre nulla.</p>
+      </noscript>
+      <button type="submit" class="bottone">Prepara la richiesta</button>
+      <p id="c-esito" role="alert"></p>
     </form>
   </div>
   <aside class="scheda-laterale">

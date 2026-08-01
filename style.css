@@ -225,7 +225,14 @@ h3 { font-size: 19px; font-weight: normal; margin: 0 0 8px 0; }
 .firma { border-top: 1px solid #e6e9ed; padding-top: 16px; font-family: Arial, sans-serif; font-size: 15px; }
 
 #modulo-contatti label { display: block; font-family: Arial, sans-serif; font-size: 13px; color: #56677a; margin: 14px 0 5px 0; }
+/* box-sizing: senza, `width: 100%` piu' 11px di spaziatura interna per lato e
+   1px di bordo fanno un campo largo 24px piu' della sua colonna. Misurato: in
+   una colonna da 446px il campo ne occupa 470 e ne esce a destra. Sul largo non
+   si notava perche' c'era margine da mangiare; da telefono, dove la colonna e'
+   tutta la pagina, e' proprio il bordo dello schermo. Limitato ai campi del
+   modulo: il resto del foglio non lo dichiara e non va cambiato di soppiatto. */
 #modulo-contatti input, #modulo-contatti select, #modulo-contatti textarea {
+  box-sizing: border-box;
   width: 100%;
   padding: 11px;
   border: 1px solid #cfd6de;
@@ -423,11 +430,78 @@ main[tabindex="-1"]:focus-visible { outline: none; }
   .testata-pagina.testata-avvocati { background-image: none; }
 }
 
-/* Unica media query di larghezza del progetto: deliberatamente locale alla hero.
-   Il resto del sito resta a larghezza fissa, per scelta. Le due media query qui
-   sopra non sono di larghezza (stampa e contrasto forzato) e valgono per la sola
-   testata di avvocati.html. */
+/* Modulo di contatto: casella di consenso, stato di errore ed esito.
+
+   La casella di spunta ha bisogno di una regola propria perche' la riga 228
+   da' `width: 100%` a tutti gli `input` del modulo, e su un checkbox
+   significherebbe un rettangolo largo quanto la colonna. Si corregge qui e non
+   la' dentro, che romperebbe gli altri cinque campi. `align-items: flex-start`
+   perche' l'etichetta va a capo su due righe e la casella deve restare in alto,
+   allineata alla prima. Nessuna regola di fuoco: il blocco piu' sopra copre
+   gia' anche questi elementi. */
+#modulo-contatti .campo-consenso { display: flex; align-items: flex-start; gap: 10px; margin-top: 22px; }
+#modulo-contatti .campo-consenso input { width: auto; flex: 0 0 auto; margin: 2px 0 0 0; padding: 0; }
+#modulo-contatti .campo-consenso label { margin: 0; font-size: 14px; line-height: 1.55; color: #46586b; }
+
+/* Il bordo non basta da solo a segnalare l'errore (colore come unico veicolo di
+   informazione): il testo del messaggio in #c-esito e' il canale principale, e
+   lo stato e' esposto ai lettori di schermo da aria-invalid. Questa regola e'
+   il rinforzo visivo, non l'informazione. Nessun rosso: la palette non ne ha
+   uno, e #8a6d3b rende 4,85:1 su bianco, sopra soglia. */
+#modulo-contatti [aria-invalid="true"] { border-color: #8a6d3b; border-width: 2px; }
+
+/* La casella di spunta e' l'unico campo su cui il bordo d'autore non produce
+   nulla: con appearance predefinita Chrome e Safari disegnano il controllo
+   nativo e ignorano border-color. Restava l'unico errore bloccante senza alcun
+   riscontro a schermo. Il contorno lo aggira, e il filetto sul contenitore
+   raggiunge anche l'etichetta accanto. Non tocca il blocco :focus-visible:
+   quello agisce sul fuoco, questo sullo stato di errore, e possono coesistere
+   perche' il contorno di fuoco vince per ordine di dichiarazione. */
+#modulo-contatti .campo-consenso input[aria-invalid="true"] { outline: 2px solid #8a6d3b; outline-offset: 2px; }
+#modulo-contatti .campo-consenso input[aria-invalid="true"] + label { border-left: 3px solid #8a6d3b; padding-left: 10px; }
+
+/* Le due facce del messaggio di esito. Prima erano indistinguibili: stesso
+   colore per l'errore e per la conferma. Il filetto laterale le separa senza
+   introdurre colori nuovi, e il colore diverso non e' l'unico segnale. */
+#c-esito.esito-errore { border-left: 3px solid #8a6d3b; padding-left: 12px; margin-top: 16px; }
+#c-esito.esito-avviso { border-left: 3px solid #46586b; padding-left: 12px; margin-top: 16px; color: #46586b; }
+
+/* Visibile solo con JavaScript disattivato, dove nessun messaggio di esito puo'
+   essere prodotto: e' l'unico posto in cui si puo' avvertire l'utente. */
+.nota-noscript { background: #f4f6f8; border-left: 3px solid #8a6d3b; padding: 12px 14px; font-family: Arial, sans-serif; font-size: 14px; color: #46586b; margin: 22px 0 0 0; }
+
+/* Lacune dell'informativa privacy: dati che nessuno poteva dedurre dal codice o
+   dai contenuti del sito e che vanno confermati dallo studio prima della
+   pubblicazione. Sono deliberatamente vistose: un'informativa con un dato
+   inventato e' peggio di un'informativa incompleta. Quando lo studio avra'
+   risposto, si cancellano i blocchi e si cancella questa regola. */
+.da-completare { display: block; background: #f4f6f8; border-left: 5px solid #8a6d3b; padding: 12px 16px; margin: 14px 0; font-family: Arial, sans-serif; font-size: 14px; color: #1e2733; }
+/* #8a6d3b su #f4f6f8 rende 4,475:1, appena sotto la soglia di 4,5:1, e qui il
+   testo e' di 12px maiuscolo: l'etichetta prende quindi il colore scuro del
+   contenitore, mentre l'oro resta sul filetto laterale, dove e' decorazione e
+   non deve rispettare alcuna soglia. */
+.da-completare b { text-transform: uppercase; letter-spacing: 1px; font-size: 12px; color: #1e2733; }
+
+/* Unica media query di larghezza del progetto. Nata locale alla hero, contiene
+   ora anche le due regole che rendono utilizzabile il modulo di contatto sotto
+   i 768px: il resto del sito resta a larghezza fissa e DT-05 resta aperta.
+   Le due media query qui sopra non sono di larghezza (stampa e contrasto
+   forzato) e valgono per la sola testata di avvocati.html. */
 @media (max-width: 768px) {
+
+  /* `.due-colonne` e' `2fr 1fr` senza alcuna eccezione per gli schermi
+     stretti: a 360px la colonna del modulo resta larga circa 200px e la
+     scheda dei recapiti circa 100px. Chi cerca un avvocato dal telefono —
+     il caso normale, e spesso quello urgente — trova campi larghi un dito.
+     Una colonna sola sotto la soglia. Vale anche per studio.html e per le tre
+     pagine di area, che usano la stessa classe e hanno lo stesso problema. */
+  .due-colonne { grid-template-columns: 1fr; gap: 30px; }
+
+  /* La casella di spunta nativa e' circa 13px: sotto la soglia di 24px
+     raccomandata per i bersagli tattili. Si ingrandisce solo qui, dove il dito
+     e' l'unico strumento di puntamento. */
+  #modulo-contatti .campo-consenso input { width: 24px; height: 24px; }
+  #modulo-contatti .campo-consenso label { font-size: 15px; }
 
   .apertura { padding: 56px 0 52px 0; }
 

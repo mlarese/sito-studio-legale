@@ -2,6 +2,9 @@
 .claude/
 .agents/
 .opencode/
+.agentvibes/
+.codex/
+.mcp.json
 _bmad/
 _bmad-output/
 
