@@ -242,3 +242,135 @@ if (modulo != null) {
     window.location.href = url;
   };
 }
+
+/* Lightbox dei ritratti, solo su avvocati.html: ogni aggancio sta dentro una
+   guardia di esistenza, come il modulo sopra. Il dialogo e' creato da
+   JavaScript e non sta nel markup: chiuso e' display:none, ma se fosse
+   nell'HTML esisterebbe nel DOM anche senza script, e senza JavaScript la
+   pagina deve restare identica a oggi.
+
+   La scelta e' il <dialog> nativo con showModal(): gestisce da solo lo
+   spostamento del focus dentro la modale, il focus trap e la chiusura con Esc.
+   Scriverli a mano sarebbe codice fragile. Il prezzo e' che senza supporto
+   (HTMLDialogElement assente) il clic non fa nulla: la lightbox e' un
+   arricchimento, non un requisito di utilizzo. Il clic sul fondo scuro invece
+   non e' nativo: showModal() non chiude al clic fuori dal contenuto, quindi
+   serve il listener qui sotto (event.target === dialog). */
+
+var elencoPersone = document.querySelector(".elenco-persone");
+
+if (elencoPersone != null && window.HTMLDialogElement) {
+  var dialogRitratto = document.createElement("dialog");
+  dialogRitratto.className = "lightbox-ritratto";
+
+  var chiusuraLightbox = document.createElement("button");
+  chiusuraLightbox.type = "button";
+  chiusuraLightbox.className = "lightbox-chiudi";
+  chiusuraLightbox.textContent = "Chiudi";
+
+  var contenutoLightbox = document.createElement("div");
+  contenutoLightbox.className = "lightbox-contenuto";
+  contenutoLightbox.appendChild(chiusuraLightbox);
+
+  var immagineLightbox = document.createElement("img");
+  immagineLightbox.className = "lightbox-foto";
+  immagineLightbox.alt = "";
+
+  var nomeLightbox = document.createElement("p");
+  nomeLightbox.className = "lightbox-nome";
+
+  /* Il nome della modale viene dall'elemento del nome (aria-labelledby):
+     senza, alcuni lettori di schermo annunciano un "dialog" senza contesto. */
+  contenutoLightbox.appendChild(immagineLightbox);
+  contenutoLightbox.appendChild(nomeLightbox);
+  dialogRitratto.appendChild(contenutoLightbox);
+  document.body.appendChild(dialogRitratto);
+
+  chiusuraLightbox.onclick = function () {
+    dialogRitratto.close();
+  };
+
+  /* Chiude solo quando il bersaglio del clic e' il dialog stesso (il fondo):
+     i figli sono il contenuto e non devono chiudere. */
+  dialogRitratto.onclick = function (e) {
+    if (e.target === dialogRitratto) {
+      dialogRitratto.close();
+    }
+  };
+
+  /* Il fuoco torna al ritratto da cui la modale e' stata aperta: senza, dopo la
+     chiusura il focus cadrebbe su <body>. showModal() lo sposta dentro la
+     modale all'apertura; qui si registra il mittente per ripristinarlo. */
+  var ritrattoAperto = null;
+
+  dialogRitratto.addEventListener("close", function () {
+    if (ritrattoAperto != null) {
+      ritrattoAperto.focus();
+      ritrattoAperto = null;
+    }
+  });
+
+  function apriLightbox(ritratto) {
+    var scheda = ritratto.parentNode;
+    var nome = scheda.getElementsByTagName("h3")[0];
+    var img = ritratto.getElementsByTagName("img")[0];
+
+    if (nome == null || img == null) {
+      return;
+    }
+
+    ritrattoAperto = ritratto;
+    immagineLightbox.src = img.getAttribute("src");
+    /* textContent e non innerHTML: il nome e' dato dal markup, non va
+       interpretato come marcatura (stesso principio di mostraEsito). */
+    nomeLightbox.textContent = nome.textContent;
+    nomeLightbox.id = "lightbox-nome-corrente";
+    dialogRitratto.setAttribute("aria-labelledby", "lightbox-nome-corrente");
+
+    dialogRitratto.showModal();
+  }
+
+  var ritratti = elencoPersone.getElementsByClassName("ritratto");
+  var i;
+
+  for (i = 0; i < ritratti.length; i++) {
+    /* Il ritratto e' un <div>, non un elemento interattivo: senza tabindex e
+       gestione tasti non sarebbe raggiungibile da tastiera. Si applica qui via
+       JS, mai nel markup, per non modificare le sei schede. */
+    ritratti[i].tabIndex = 0;
+    ritratti[i].setAttribute("role", "button");
+
+    /* Un div con role=button ma senza nome non dice a chi serve: si prende il
+       nome dall'h3 della scheda, che e' gia' il nome dell'avvocato. */
+    var nomeScheda = ritratti[i].parentNode.getElementsByTagName("h3")[0];
+    if (nomeScheda != null) {
+      ritratti[i].setAttribute("aria-label", nomeScheda.textContent);
+    }
+
+    ritratti[i].onclick = function (e) {
+      /* Il secondo clic di un doppio clic riaprirebbe la modale appena chiusa:
+         si ignora il secondo evento (detail 2+), accettando il primo (detail 0
+         o 1, che copre anche i click programmatici e da tastiera). */
+      if (e.detail <= 1) {
+        apriLightbox(this);
+      }
+    };
+
+    ritratti[i].onkeydown = function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        apriLightbox(this);
+      }
+    };
+  }
+
+  /* Focus trap manuale. showModal() rende inerte il resto della pagina ma non
+     trattiene Tab: con un solo elemento focusable nella modale (il pulsante di
+     chiusura) Tab uscirebbe sul body. Qui si riporta il fuoco dentro. */
+  dialogRitratto.addEventListener("keydown", function (e) {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      chiusuraLightbox.focus();
+    }
+  });
+}

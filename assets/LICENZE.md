@@ -141,9 +141,9 @@ ridimensionato e ricompresso liberamente.
 - **Attribuzione richiesta**: NO. Testo consigliato da Unsplash se si volesse citare l'autore:
   `Foto di Christian Buehner su Unsplash`
 - **Modifiche apportate al file originale**: dall'originale 1200 × 1200 px è stata ritagliata la
-  regione centrale 960 × 1200 px (formato 4:5), ridimensionata a 192 × 240 px e ricompressa JPEG
-  (qualità 85) con ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso finale: 8.025
-  byte (circa 8 KB).
+  regione centrale 960 × 1200 px (formato 4:5), ridimensionata a 480 × 600 px (versione per la
+  lightbox; la scheda mostra lo stesso file a 96 × 120 px) e ricompressa JPEG (qualità 85) con
+  ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso finale: 49.433 byte (circa 48 KB).
 
 ### Note di rischio residuo
 
@@ -176,9 +176,9 @@ ridimensionato e ricompresso liberamente.
 - **Licenza**: Unsplash License — testo integrale: https://unsplash.com/license
 - **Attribuzione richiesta**: NO. Testo consigliato: `Foto di Abigail Boone su Unsplash`
 - **Modifiche apportate al file originale**: dall'originale 1200 × 1800 px è stata ritagliata la
-  regione 1200 × 1450 px (formato 4:5 circa, centrata sul volto), ridimensionata a 192 × 240 px e
-  ricompressa JPEG (qualità 85) con ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso
-  finale: 16.887 byte (circa 16 KB).
+  regione 1200 × 1450 px (formato 4:5 circa, centrata sul volto), ridimensionata a 480 × 580 px
+  (aspect reale del ritaglio; versione per la lightbox) e ricompressa JPEG (qualità 85) con
+  ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso finale: 85.050 byte (circa 83 KB).
 
 ### Note di rischio residuo
 
@@ -207,9 +207,9 @@ ridimensionato e ricompresso liberamente.
 - **Licenza**: Unsplash License — testo integrale: https://unsplash.com/license
 - **Attribuzione richiesta**: NO. Testo consigliato: `Foto di Humberto Chávez su Unsplash`
 - **Modifiche apportate al file originale**: dall'originale 1200 × 1800 px è stata ritagliata la
-  regione 1200 × 1470 px (formato 4:5 circa, centrata sul volto), ridimensionata a 192 × 240 px e
-  ricompressa JPEG (qualità 85) con ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso
-  finale: 8.272 byte (circa 8 KB).
+  regione 1200 × 1470 px (formato 4:5 circa, centrata sul volto), ridimensionata a 480 × 588 px
+  (aspect reale del ritaglio; versione per la lightbox) e ricompressa JPEG (qualità 85) con
+  ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso finale: 33.682 byte (circa 33 KB).
 
 ### Note di rischio residuo
 
@@ -236,9 +236,9 @@ ridimensionato e ricompresso liberamente.
 - **Licenza**: Unsplash License — testo integrale: https://unsplash.com/license
 - **Attribuzione richiesta**: NO. Testo consigliato: `Foto di Olga Zhuravleva su Unsplash`
 - **Modifiche apportate al file originale**: dall'originale 1200 × 1600 px è stata ritagliata la
-  regione 1200 × 1450 px (formato 4:5 circa, centrata sul volto), ridimensionata a 192 × 240 px e
-  ricompressa JPEG (qualità 85) con ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso
-  finale: 5.448 byte (circa 5 KB).
+  regione 1200 × 1450 px (formato 4:5 circa, centrata sul volto), ridimensionata a 480 × 580 px
+  (aspect reale del ritaglio; versione per la lightbox) e ricompressa JPEG (qualità 85) con
+  ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso finale: 26.852 byte (circa 26 KB).
 
 ### Note di rischio residuo
 
@@ -266,9 +266,9 @@ ridimensionato e ricompresso liberamente.
 - **Licenza**: Unsplash License — testo integrale: https://unsplash.com/license
 - **Attribuzione richiesta**: NO. Testo consigliato: `Foto di Fortune Vieyra su Unsplash`
 - **Modifiche apportate al file originale**: dall'originale 1200 × 1800 px è stata ritagliata la
-  regione 1200 × 1470 px (formato 4:5 circa, centrata sul volto), ridimensionata a 192 × 240 px e
-  ricompressa JPEG (qualità 85) con ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso
-  finale: 11.663 byte (circa 11 KB).
+  regione 1200 × 1470 px (formato 4:5 circa, centrata sul volto), ridimensionata a 480 × 588 px
+  (aspect reale del ritaglio; versione per la lightbox) e ricompressa JPEG (qualità 85) con
+  ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso finale: 55.043 byte (circa 54 KB).
 
 ### Note di rischio residuo
 
@@ -295,9 +295,9 @@ ridimensionato e ricompresso liberamente.
 - **Licenza**: Unsplash License — testo integrale: https://unsplash.com/license
 - **Attribuzione richiesta**: NO. Testo consigliato: `Foto di Annika Palmari su Unsplash`
 - **Modifiche apportate al file originale**: dall'originale 1200 × 1680 px è stata ritagliata la
-  regione 1200 × 1470 px (formato 4:5 circa, centrata sul volto), ridimensionata a 192 × 240 px e
-  ricompressa JPEG (qualità 85) con ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso
-  finale: 9.995 byte (circa 10 KB).
+  regione 1200 × 1470 px (formato 4:5 circa, centrata sul volto), ridimensionata a 480 × 588 px
+  (aspect reale del ritaglio; versione per la lightbox) e ricompressa JPEG (qualità 85) con
+  ImageMagick. Applicato `-auto-level` e `-unsharp` leggero. Peso finale: 37.890 byte (circa 37 KB).
 
 ### Note di rischio residuo
 

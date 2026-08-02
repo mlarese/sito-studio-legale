@@ -599,3 +599,92 @@ main[tabindex="-1"]:focus-visible { outline: none; }
      a fianco (e' 96x120, proporzione voluta), il testo ha piu' respiro. */
   .scheda-persona { gap: 14px; }
 }
+
+/* Lightbox dei ritratti di avvocati.html. Il <dialog> e' creato da JavaScript
+   e chiuso e' display:none, quindi queste regole si vedono solo a modale
+   aperta: non toccano la resa delle schede ne' la baseline.
+
+   ::backdrop e' il fondo scuro dietro la modale, gestito dal browser: per il
+   clic sul fondo la chiusura la fa JavaScript (event.target === dialog), qui
+   c'e' solo l'aspetto. Lo stato di fuoco usa il blocco :focus-visible del
+   foglio, che gia' copre il sito: il pulsante di chiusura e il ritratto (reso
+   tabulabile via JS) ereditano il contorno senza regole nuove. */
+
+dialog.lightbox-ritratto {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  width: auto;
+}
+
+dialog.lightbox-ritratto::backdrop {
+  background: rgba(27, 40, 54, 0.85);
+}
+
+.lightbox-contenuto {
+  background: #1b2836;
+  padding: 14px;
+  text-align: center;
+  position: relative;
+  max-width: 480px;
+}
+
+.lightbox-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+}
+
+.lightbox-nome {
+  margin: 12px 0 2px 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+}
+
+.lightbox-chiudi {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 0;
+  background: #f4f6f8;
+  color: #1b2836;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 8px 14px;
+  cursor: pointer;
+  /* Sta sopra la foto (absolute dentro il contenuto): senza z-index il
+     bordo alto della foto potrebbe coprirlo. */
+  z-index: 1;
+}
+
+.lightbox-chiudi:hover {
+  background: #fff;
+}
+
+/* showModal() rende inerte il resto della pagina ma non blocca lo scroll: a
+   modale aperta il body puo' scorrere dietro il fondo. body:has() lo impedisce
+   e degrada senza danno nei browser che non lo supportano (li' lo scroll
+   dietro la modale resta, ma la modale e' in top layer e non ne risente). */
+body:has(dialog.lightbox-ritratto[open]) {
+  overflow: hidden;
+}
+
+/* In stampa il dialog aperto non deve comparire sopra la pagina: si nasconde
+   come qualsiasi altro elemento non pensato per la carta. */
+@media print {
+  dialog.lightbox-ritratto[open] {
+    display: none;
+  }
+}
+
+/* Su schermo stretto la foto non deve uscire dal viewport: il contenuto
+   riempie la larghezza disponibile e la foto scala con max-height. La larghezza
+   piena mantiene comunque una zona di backdrop cliccabile attorno alla foto. */
+@media (max-width: 520px) {
+  .lightbox-contenuto { max-width: none; }
+}
