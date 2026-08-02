@@ -13,3 +13,5 @@ docs/
 
 # Sistema
 .DS_Store
+.commandcode/
+.vscode/
