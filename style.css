@@ -210,6 +210,11 @@ h3 { font-size: 19px; font-weight: normal; margin: 0 0 8px 0; }
 .p4 { background: linear-gradient(160deg, #8b7ba0, #4a3a5e); }
 .p5 { background: linear-gradient(160deg, #a07b8b, #5e3a4a); }
 .p6 { background: linear-gradient(160deg, #8ba07b, #4a5e3a); }
+.p7 { background: linear-gradient(160deg, #7b9aa0, #3a505e); }
+.p8 { background: linear-gradient(160deg, #a08b7b, #5e4a3a); }
+.p9 { background: linear-gradient(160deg, #8b7ba0, #4a3a5e); }
+.p10 { background: linear-gradient(160deg, #7ba08b, #3a5e4a); }
+.p11 { background: linear-gradient(160deg, #a07b8b, #5e3a4a); }
 .scheda-persona h3 { margin: 0 0 2px 0; }
 .ruolo { font-family: Arial, sans-serif; font-size: 13px; color: #8a6d3b; }
 /* Nessun `color` qui: quello che c'era (#6b7a8c) non arrivava a schermo perche'
@@ -256,7 +261,7 @@ footer { background: #1b2836; color: #9fb0c2; padding: 40px 0 0 0; font-family: 
 
 /* Ritratti di avvocati.html. L'immagine sta nel contenuto e non nello sfondo
    perche' cosi' si stampa: un background-image vorrebbe print-color-adjust.
-   Il gradiente .p1...p6 del contenitore resta il fallback quando il JPEG manca,
+   Il gradiente .p1...p11 del contenitore resta il fallback quando il JPEG manca,
    e' vuoto o illeggibile. background: inherit + ::after NON e' decorazione:
    senza, Chrome 150 disegna l'icona di immagine rotta sopra il gradiente (con
    alt="" sparisce solo se l'elemento non ha dimensioni, e qui width/height lo

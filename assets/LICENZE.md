@@ -278,6 +278,128 @@ ridimensionato e ricompresso liberamente.
 
 ---
 
+## rinaldi.jpg
+
+- **File**: `assets/ritratti/rinaldi.jpg`
+- **Uso nel sito**: ritratto 96×120 px (servito a 192×240 px) nella scheda demo dell'Avv. Elena Rinaldi
+  in `avvocati.html`, con `alt=""`. Il gradiente `.p7` resta sotto come fallback.
+- **Soggetto originale**: donna in blazer nero e top scuro.
+- **Fonte**: Unsplash; **URL**: https://unsplash.com/photos/xoHpqpM7rLE; **ID**: `xoHpqpM7rLE`
+- **Autore**: Shoham Avisrur
+- **Titolo originale**: "A woman in a black blazer and dark top."
+- **Data di acquisizione**: 2 agosto 2026
+- **Licenza**: Unsplash License gratuita (https://unsplash.com/license), pagina gratuita e non Unsplash+.
+  Attribuzione non richiesta; testo consigliato: `Foto di Shoham Avisrur su Unsplash`.
+- **Trasformazione**: originale 4000×5333 px; ridimensionamento, ritaglio centrale 4:5, output
+  480×600 px, metadati rimossi e JPEG qualità 85 con ImageMagick. Peso: 20.843 byte.
+
+### Note di rischio residuo
+
+- **Model release assente**: il volto è associato a un professionista fittizio; la licenza copre il
+  copyright della foto, non il diritto all'immagine.
+- **Stato: provvisorio**: sostituire con una fotografia autentica prima della messa online e usare
+  un nome file diverso per evitare cache del segnaposto.
+
+---
+
+## marini.jpg
+
+- **File**: `assets/ritratti/marini.jpg`
+- **Uso nel sito**: immagine 96×120 px (servita a 192×240 px) nella scheda demo dell'Avv. Luca Marini
+  in `avvocati.html`, con `alt=""`. Il gradiente `.p8` resta sotto come fallback.
+- **Soggetto originale**: dipinto di Vincent van Gogh in una galleria; non è una fotografia di un
+  professionista reale.
+- **Fonte**: Unsplash; **URL**: https://unsplash.com/photos/uDOWXL_Jhqg; **ID**: `uDOWXL_Jhqg`
+- **Autore**: tabitha turner
+- **Titolo originale**: "man in brown suit painting"
+- **Data di acquisizione**: 2 agosto 2026
+- **Licenza**: Unsplash License gratuita (https://unsplash.com/license), pagina gratuita e non Unsplash+.
+  Attribuzione non richiesta; testo consigliato: `Foto di tabitha turner su Unsplash`.
+- **Trasformazione**: originale 2500×3329 px; ridimensionamento, ritaglio centrale 4:5, output
+  480×600 px, metadati rimossi e JPEG qualità 85 con ImageMagick. Peso: 77.226 byte.
+
+### Note di rischio residuo
+
+- **Model release non applicabile al file usato**: il ritaglio non associa una persona reale a un
+  professionista fittizio; il soggetto è comunque un'opera esposta in uno spazio reale.
+- **Stato: provvisorio**: sostituire con una fotografia autentica o un segnaposto astratto prima
+  della messa online e usare un nome file diverso.
+
+---
+
+## conti.jpg
+
+- **File**: `assets/ritratti/conti.jpg`
+- **Uso nel sito**: ritratto 96×120 px (servito a 192×240 px) nella scheda demo dell'Avv. Sara Conti
+  in `avvocati.html`, con `alt=""`. Il gradiente `.p9` resta sotto come fallback.
+- **Soggetto originale**: donna in blazer chiaro in posa.
+- **Fonte**: Unsplash; **URL**: https://unsplash.com/photos/RkAvgMSdYSM; **ID**: `RkAvgMSdYSM`
+- **Autore**: maks_d
+- **Titolo originale**: "A woman in a blazer poses in a stylish shot."
+- **Data di acquisizione**: 2 agosto 2026
+- **Licenza**: Unsplash License gratuita (https://unsplash.com/license), pagina gratuita e non Unsplash+.
+  Attribuzione non richiesta; testo consigliato: `Foto di maks_d su Unsplash`.
+- **Trasformazione**: originale 3938×5450 px; ridimensionamento, ritaglio centrale 4:5, output
+  480×600 px, metadati rimossi e JPEG qualità 85 con ImageMagick. Peso: 42.820 byte.
+
+### Note di rischio residuo
+
+- **Model release assente**: il volto è associato a un professionista fittizio; la licenza copre il
+  copyright della foto, non il diritto all'immagine.
+- **Stato: provvisorio**: sostituire con una fotografia autentica prima della messa online e usare
+  un nome file diverso.
+
+---
+
+## greco.jpg
+
+- **File**: `assets/ritratti/greco.jpg`
+- **Uso nel sito**: immagine 96×120 px (servita a 192×240 px) nella scheda demo dell'Avv. Matteo Greco,
+  con `alt=""`. Il gradiente `.p10` resta sotto come fallback.
+- **Soggetto originale**: persone in un'area alberata, con un uomo che fotografa un ciliegio; non è
+  una fotografia di un professionista reale.
+- **Fonte**: Unsplash; **URL**: https://unsplash.com/photos/g0sep7WamhU; **ID**: `g0sep7WamhU`
+- **Autore**: xiaoyu xie
+- **Titolo originale**: "a man taking a picture of a cherry blossom tree"
+- **Data di acquisizione**: 2 agosto 2026
+- **Licenza**: Unsplash License gratuita (https://unsplash.com/license), pagina gratuita e non Unsplash+.
+  Attribuzione non richiesta; testo consigliato: `Foto di xiaoyu xie su Unsplash`.
+- **Trasformazione**: originale 3712×5568 px; ridimensionamento, ritaglio centrale 4:5, output
+  480×600 px, metadati rimossi e JPEG qualità 85 con ImageMagick. Peso: 97.398 byte.
+
+### Note di rischio residuo
+
+- **Model release assente per le persone visibili**: la licenza copre il copyright, non il diritto
+  all'immagine; il ritaglio è comunque associato a un professionista fittizio.
+- **Stato: provvisorio**: sostituire con una fotografia autentica prima della messa online e usare
+  un nome file diverso.
+
+---
+
+## valenti.jpg
+
+- **File**: `assets/ritratti/valenti.jpg`
+- **Uso nel sito**: ritratto 96×120 px (servito a 192×240 px) nella scheda demo dell'Avv. Irene Valenti,
+  con `alt=""`. Il gradiente `.p11` resta sotto come fallback.
+- **Soggetto originale**: giovane donna con capelli scuri che sorride.
+- **Fonte**: Unsplash; **URL**: https://unsplash.com/photos/WoGLaHIVoVA; **ID**: `WoGLaHIVoVA`
+- **Autore**: Jadon Johnson
+- **Titolo originale**: "A young woman with dark hair smiles broadly."
+- **Data di acquisizione**: 2 agosto 2026
+- **Licenza**: Unsplash License gratuita (https://unsplash.com/license), pagina gratuita e non Unsplash+.
+  Attribuzione non richiesta; testo consigliato: `Foto di Jadon Johnson su Unsplash`.
+- **Trasformazione**: originale 3888×5184 px; ridimensionamento, ritaglio centrale 4:5, output
+  480×600 px, metadati rimossi e JPEG qualità 85 con ImageMagick. Peso: 29.046 byte.
+
+### Note di rischio residuo
+
+- **Model release assente**: il volto è associato a un professionista fittizio; la licenza copre il
+  copyright della foto, non il diritto all'immagine.
+- **Stato: provvisorio**: sostituire con una fotografia autentica prima della messa online e usare
+  un nome file diverso.
+
+---
+
 ## kovac.jpg
 
 - **File**: `assets/ritratti/kovac.jpg`
